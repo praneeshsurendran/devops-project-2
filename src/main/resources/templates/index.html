@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1220">
+    <title>Ultimate CI/CD with Java</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <script th:src="@{/js/clock.js}" defer></script>
+</head>
+<body>
+<main class="page-shell">
+    <section class="welcome-card" aria-labelledby="welcome-title">
+        <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> JAVA · SPRING BOOT</div>
+        <h1 id="welcome-title">Hello welcome to the <span>Ultimate CI/CD pipeline with Java</span></h1>
+        <p class="subtitle">A simple welcome page, powered by Spring Boot.</p>
+
+        <section class="clock-card" aria-labelledby="clock-label">
+            <div class="clock-icon" aria-hidden="true">◷</div>
+            <div>
+                <p id="clock-label" class="clock-label">CURRENT TIME</p>
+                <time id="current-time" class="clock-time" aria-live="polite">Loading time…</time>
+                <p id="current-date" class="clock-date"></p>
+            </div>
+            <span class="live-badge"><span class="status-dot" aria-hidden="true"></span> LIVE</span>
+        </section>
+    </section>
+    <footer>Built with Java and Spring Boot</footer>
+</main>
+</body>
+</html>
