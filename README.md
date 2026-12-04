@@ -15,6 +15,14 @@ mvn spring-boot:run
 
 Open [http://localhost:8080](http://localhost:8080). The page requests the server time from `GET /api/time` once per second and displays it in the browser's local time zone.
 
+Set the listening port with the `PORT` environment variable. If it is not set, the app uses port `8080`:
+
+```bash
+PORT=9090 mvn spring-boot:run
+```
+
+Then open [http://localhost:9090](http://localhost:9090).
+
 ## Structure
 
 ```text
