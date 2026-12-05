@@ -2,6 +2,7 @@ pipeline {
     agent any
 
     environment {
+        APP_DIR       = "app"
         DOCKER_IMAGE  = "praneesh1603/devops-project-2"
         IMAGE_TAG     = "${env.BUILD_NUMBER}"
         GIT_USER_NAME = "praneeshsurendran"
@@ -21,25 +22,31 @@ pipeline {
             stages {
                 stage('Test') {
                     steps {
-                        sh 'mvn --batch-mode test'
+                        dir("${APP_DIR}") {
+                            sh 'mvn --batch-mode test'
+                        }
                     }
                     post {
                         always {
-                            junit 'target/surefire-reports/*.xml'
+                            junit allowEmptyResults: true, testResults: "${APP_DIR}/target/surefire-reports/*.xml"
                         }
                     }
                 }
 
                 stage('Package') {
                     steps {
-                        sh 'mvn --batch-mode package -DskipTests'
+                        dir("${APP_DIR}") {
+                            sh 'mvn --batch-mode package -DskipTests'
+                        }
                     }
                 }
 
                 stage('SonarQube Analysis') {
                     steps {
-                        withSonarQubeEnv(installationName: 'SonarQube', credentialsId: 'sonarqube') {
-                            sh 'mvn --batch-mode sonar:sonar -Dsonar.projectKey=devops-project-2'
+                        dir("${APP_DIR}") {
+                            withSonarQubeEnv(installationName: 'SonarQube', credentialsId: 'sonarqube') {
+                                sh 'mvn --batch-mode sonar:sonar -Dsonar.projectKey=devops-project-2'
+                            }
                         }
                     }
                 }
@@ -62,7 +69,7 @@ pipeline {
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
                     sh '''
-                        docker build -t ${DOCKER_IMAGE}:${IMAGE_TAG} -t ${DOCKER_IMAGE}:latest .
+                        docker build -t ${DOCKER_IMAGE}:${IMAGE_TAG} -t ${DOCKER_IMAGE}:latest ${APP_DIR}
                         echo "${DOCKER_PASS}" | docker login -u "${DOCKER_USER}" --password-stdin
                         docker push ${DOCKER_IMAGE}:${IMAGE_TAG}
                         docker push ${DOCKER_IMAGE}:latest
