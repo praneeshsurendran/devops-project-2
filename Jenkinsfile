@@ -45,7 +45,7 @@ pipeline {
                     steps {
                         dir("${APP_DIR}") {
                             withSonarQubeEnv(installationName: 'SonarQube', credentialsId: 'sonarqube') {
-                                sh 'mvn --batch-mode sonar:sonar -Dsonar.projectKey=devops-project-2'
+                                sh 'mvn --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=devops-project-2'
                             }
                         }
                     }
