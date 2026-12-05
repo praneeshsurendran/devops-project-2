@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: spring-boot-app
-          image: praneesh1603/devops-project-2:latest
+          image: praneesh1603/devops-project-2:10
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
