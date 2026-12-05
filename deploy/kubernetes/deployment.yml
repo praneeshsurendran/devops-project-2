@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: spring-boot-app
-          image: docker.io/praneesh1603/devops-project-2:replaceImageTag
+          image: praneesh1603/devops-project-2:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
