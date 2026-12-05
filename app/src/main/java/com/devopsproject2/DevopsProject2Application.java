@@ -1,12 +1,12 @@
-package com.ultimatecicd;
+package com.devopsproject2;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class UltimateCicdApplication {
+public class DevopsProject2Application {
 
     public static void main(String[] args) {
-        SpringApplication.run(UltimateCicdApplication.class, args);
+        SpringApplication.run(DevopsProject2Application.class, args);
     }
 }

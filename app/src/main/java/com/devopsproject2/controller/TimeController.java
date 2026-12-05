@@ -1,7 +1,7 @@
-package com.ultimatecicd.controller;
+package com.devopsproject2.controller;
 
-import com.ultimatecicd.dto.CurrentTimeResponse;
-import com.ultimatecicd.service.TimeService;
+import com.devopsproject2.dto.CurrentTimeResponse;
+import com.devopsproject2.service.TimeService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;

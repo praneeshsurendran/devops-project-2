@@ -1,4 +1,4 @@
-package com.ultimatecicd.service;
+package com.devopsproject2.service;
 
 import org.springframework.stereotype.Service;
 

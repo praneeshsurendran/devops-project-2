@@ -11,10 +11,10 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.ultimatecicd</groupId>
-    <artifactId>ultimate-cicd</artifactId>
+    <groupId>com.devopsproject2</groupId>
+    <artifactId>devops-project-2</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>ultimate-cicd</name>
+    <name>devops-project-2</name>
     <description>A simple Spring Boot welcome page with a live clock.</description>
 
     <properties>
@@ -29,6 +29,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 

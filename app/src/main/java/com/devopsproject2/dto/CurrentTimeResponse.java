@@ -1,4 +1,4 @@
-package com.ultimatecicd.dto;
+package com.devopsproject2.dto;
 
 import java.time.Instant;
 
